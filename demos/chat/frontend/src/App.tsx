@@ -122,20 +122,6 @@ function App() {
                   return updated;
                 });
               });
-
-              // Force DOM update by directly manipulating the last message element
-              setTimeout(() => {
-                const messageElements = document.querySelectorAll('.message.assistant');
-                if (messageElements.length > 0) {
-                  const lastElement = messageElements[messageElements.length - 1];
-                  const contentElement = lastElement.querySelector('.message-content');
-                  if (contentElement && delta.content) {
-                    const currentContent = contentElement.textContent || '';
-                    const newContent = currentContent + delta.content;
-                    contentElement.textContent = newContent;
-                  }
-                }
-              }, 0);
             }
           },
         () => {
